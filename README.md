@@ -6,7 +6,7 @@ This is a standalone static website (`index.html` plus the `assets` folder). It 
 
 The site is deployed on Netlify from the `main` branch of this repository. Every push to `main` publishes a new version automatically. The `netlify.toml` file tells Netlify to publish the repository root as-is.
 
-Live site: https://engagement-invite-7ynj.netlify.app
+Live site: https://therivistory.netlify.app
 
 ## Updating the invitation
 
