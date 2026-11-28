@@ -1,16 +1,24 @@
-# Ritika & Vipul — Engagement Invitation
+# Ritika & Vipul — GitHub Pages
 
-This is a standalone static website (`index.html` plus the `assets` folder). It needs no Node.js, npm, or build step.
+This is a standalone static website. It needs no Cvent, Node.js, npm, or build step.
 
-## Hosting on Netlify
+## Upload without the GitHub size error
 
-The site is deployed on Netlify from the `main` branch of this repository. Every push to `main` publishes a new version automatically. The `netlify.toml` file tells Netlify to publish the repository root as-is.
+1. Download and unzip this package first. Do not upload the ZIP file itself.
+2. In your GitHub repository, click **Add file → Upload files**.
+3. Upload these items directly into the repository root:
+   - `index.html`
+   - the complete `assets` folder
+   - `.nojekyll`
+   - `README.md` (optional)
+4. Confirm that `index.html` is visible on the repository's main page, not inside a parent folder.
+5. Click **Commit changes**.
 
-Live site: https://therivistory.netlify.app
+## Enable GitHub Pages
 
-## Updating the invitation
-
-1. Edit `index.html` or replace files in the `assets` folder (keep the same file names, or update the references in `index.html`).
-2. Commit the changes to `main` — Netlify redeploys within a minute.
+1. Open **Settings → Pages**.
+2. Under **Build and deployment**, select **Deploy from a branch**.
+3. Choose branch **main** and folder **/ (root)**.
+4. Click **Save** and wait for the published link.
 
 The music file is included as `assets/jab-se-tere-naina.mp3`. Visitors tap the Ganpati opening image to start the invitation and music together.

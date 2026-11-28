@@ -52,8 +52,8 @@
     .mandap-intro.is-opening .mandap-cover{transform:scale(1.04)}
     @media(max-width:720px){.mandap-cover{width:100vw;height:100svh;padding:0}.details-heading{margin-bottom:34px}.details-heading h2{white-space:normal;font-size:46px}.event-track .event{min-height:430px;padding:34px 24px}.event-track .event time{font-size:28px}.event-track .event h3{font-size:18px;font-weight:700}.event-track .event p{font-size:22px;font-weight:600}.event-track .event .event-time strong{font-size:38px}}
     .event-track .event:nth-child(2){background-color:#6f4038;background-image:linear-gradient(135deg,rgba(65,26,22,.78),rgba(111,64,56,.24)),url('assets/dinner-dancing-warm.webp');background-position:center,center 52%;background-size:cover,cover;background-repeat:no-repeat}.event-track .event:nth-child(2) time,.event-track .event:nth-child(2) h3,.event-track .event:nth-child(2) p,.event-track .event:nth-child(2) .event-time{position:relative;z-index:1}.event-track .event:nth-child(2):before{z-index:2}.agenda-controls{justify-content:center}
-    .music-toggle{position:fixed;right:20px;bottom:20px;z-index:110;display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(255,250,240,.78);border-radius:50%;background:#7b312c;color:var(--cream);font:600 18px/1 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(45,16,11,.22);transition:background .2s,transform .2s,opacity .2s}.music-toggle.is-visible{display:inline-flex}.music-toggle:hover,.music-toggle:focus-visible{background:#d79a22;color:#2f211c;transform:translateY(-2px);outline:none}.music-toggle.is-playing{background:#d79a22;color:#2f211c}.music-toggle .music-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-    @media(max-width:720px){.music-toggle{right:14px;bottom:14px;width:40px;height:40px}}
+    .music-toggle{position:fixed;left:max(20px,calc(env(safe-area-inset-left) + 20px));right:auto;bottom:max(20px,calc(env(safe-area-inset-bottom) + 20px));z-index:110;display:none;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid rgba(255,250,240,.78);border-radius:50%;background:#7b312c;color:var(--cream);font:600 18px/1 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 8px 20px rgba(45,16,11,.22);transition:background .2s,transform .2s,opacity .2s}.music-toggle.is-visible{display:inline-flex}.music-toggle:hover,.music-toggle:focus-visible{background:#d79a22;color:#2f211c;transform:translateY(-2px);outline:none}.music-toggle.is-playing{background:#d79a22;color:#2f211c}.music-toggle .music-label{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    @media(max-width:720px){.music-toggle{left:max(14px,calc(env(safe-area-inset-left) + 14px));right:auto;bottom:max(14px,calc(env(safe-area-inset-bottom) + 14px));width:40px;height:40px}}
     /* Responsive cover: use the real viewport on Chrome without a scrollbar-width seam. */
     html,body{overflow-x:hidden}
     .mandap-intro{width:100%;height:100vh;min-height:100vh}
@@ -87,10 +87,37 @@
     @media(max-width:720px){.details.has-celebration-board .details-heading{margin-bottom:30px}.celebration-deck{width:calc(100% - 12px);aspect-ratio:.78}.celebration-card{padding:26px 22px;border-radius:14px}.celebration-card-date{margin-bottom:36px;font-size:24px}.celebration-card h3{font-size:25px}.celebration-card p{font-size:23px}.celebration-card-time{font-size:42px}}
     @media(prefers-reduced-motion:reduce){.celebration-deck{opacity:1;transform:none}.celebration-deck.is-visible{animation:none}.celebration-card{transition:none}.celebration-deck.is-zooming .celebration-card{transform:none!important}.celebration-deck[data-active="0"] .celebration-card:nth-child(2),.celebration-deck[data-active="1"] .celebration-card:nth-child(1){transform:translateY(12px) scale(.96);opacity:.78}}
     .ganpati-cover-image{object-fit:fill;object-position:center center;width:100%;height:100%;background:#8f3429}
-  </style>
+    @media (max-width:720px), (max-aspect-ratio:3/4){
+      .mandap-intro,.mandap-cover{height:100svh;min-height:100svh;overflow:hidden}
+      .ganpati-cover-image{object-fit:cover;object-position:50% 50%;background:#8f3429}
+      .ganpati-artwork{inset:0}
+      .mandap-cover:before{content:'';display:block;position:absolute;inset:clamp(8px,2.4vw,14px);z-index:3;border:1px solid rgba(255,239,190,.82);box-shadow:inset 0 0 0 1px rgba(247,213,142,.22);pointer-events:none}
+      .ganpati-tap{top:auto;bottom:max(64px,calc(env(safe-area-inset-bottom) + clamp(60px,11vh,110px)));max-width:calc(100% - 32px);padding:13px 18px;font-size:clamp(10px,2.8vw,12px)}
+    }
+    @supports (height:100dvh){
+      @media (max-width:720px), (max-aspect-ratio:3/4){.mandap-intro,.mandap-cover{height:100dvh;min-height:100dvh}}
+    }
+    .cover-components{display:none;position:absolute;inset:0;overflow:hidden;background:#802615!important}
+    .cv-corner{position:absolute;z-index:1;width:var(--cover-corner-size);height:var(--cover-corner-size);object-fit:cover}
+    .cv-tl{top:0;left:0}.cv-tr{top:0;right:0}.cv-bl{bottom:0;left:0}.cv-br{right:0;bottom:0}
+    .cv-edge{position:absolute;z-index:4;background:rgba(255,214,93,.96);box-shadow:0 0 3px rgba(255,238,155,.75)}
+    .cv-et,.cv-eb{left:var(--cover-inset);right:var(--cover-inset);height:2px}.cv-et{top:var(--cover-inset)}.cv-eb{bottom:var(--cover-inset-bottom)}
+    .cv-el,.cv-er{top:var(--cover-inset);bottom:var(--cover-inset-bottom);width:2px}.cv-el{left:var(--cover-inset)}.cv-er{right:var(--cover-inset)}
+    .cv-ganpati{position:absolute;z-index:3;top:43%;left:50%;width:auto;height:auto;max-width:min(72vw,420px);max-height:54vh;transform:translate(-50%,-50%);object-fit:contain}
+    @media (max-width:720px), (max-aspect-ratio:3/4){
+      .mandap-intro,.mandap-cover,.cover-components{background:#802615!important}
+      .mandap-cover{--cover-inset:clamp(6px,min(1.79vw,1.58vh),14px);--cover-inset-bottom:clamp(7px,min(1.95vw,1.74vh),15px);--cover-corner-size:clamp(112px,min(34vw,30vh),260px);display:block;box-sizing:border-box}
+      .ganpati-cover-image{display:none}
+      .ganpati-artwork{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:hidden;pointer-events:none}
+      .cover-components{display:block}
+      .mandap-cover:before{display:none}
+      .cv-ganpati{top:42%;max-width:min(72vw,420px);max-height:54vh}
+      .ganpati-tap{position:absolute!important;top:auto!important;bottom:max(64px,calc(env(safe-area-inset-bottom) + clamp(62px,11vh,112px)))!important;left:50%!important;right:auto!important;z-index:5;transform:translateX(-50%)!important;margin:0}
+    }
+</style>
 </head>
 <body class="intro-locked">
-  <div class="mandap-intro" id="envelopeIntro" role="dialog" aria-modal="true" aria-label="Open engagement invitation"><button class="mandap-cover" id="openEnvelope" type="button" aria-label="Open engagement invitation"><span class="ganpati-artwork"><img class="ganpati-cover-image" src="assets/ganpati-cover-option1.webp" alt=""></span><span class="ganpati-tap" aria-hidden="true">Tap to Open</span></button></div>
+  <div class="mandap-intro" id="envelopeIntro" role="dialog" aria-modal="true" aria-label="Open engagement invitation"><button class="mandap-cover" id="openEnvelope" type="button" aria-label="Open engagement invitation"><span class="ganpati-artwork"><img class="ganpati-cover-image" src="assets/ganpati-cover-option1.webp" alt=""><span class="cover-components" aria-hidden="true"><img class="cv-corner cv-tl" src="assets/cover-tl.webp" alt=""><img class="cv-corner cv-tr" src="assets/cover-tr.webp" alt=""><img class="cv-corner cv-bl" src="assets/cover-bl.webp" alt=""><img class="cv-corner cv-br" src="assets/cover-br.webp" alt=""><span class="cv-edge cv-et"></span><span class="cv-edge cv-eb"></span><span class="cv-edge cv-el"></span><span class="cv-edge cv-er"></span><img class="cv-ganpati" src="assets/cover-center.webp" alt=""></span></span><span class="ganpati-tap" aria-hidden="true">Tap to Open</span></button></div>
   <nav class="nav"><a href="#top">#theRiViStory</a><div class="nav-links"><a href="#weekend">Weekend</a><a href="#venue">Venue glimpses</a></div></nav>
   <audio id="weddingMusic" src="assets/jab-se-tere-naina.mp3" loop preload="metadata"></audio><button class="music-toggle" id="musicToggle" type="button" aria-pressed="false" aria-label="Play Jab Se Tere Naina"><span aria-hidden="true">♫</span><span class="music-label">Play Jab Se Tere Naina</span></button>
   <header class="hero" id="top"><div class="hero-content"><div class="eyebrow">With joyful hearts, we invite you to celebrate</div><h1>Vipul <em>&</em><br>Ritika</h1><div class="hero-date">26 December 2026</div></div><div class="scroll">Scroll to explore ↓</div></header>
